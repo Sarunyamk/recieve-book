@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ครัวของเรา | Recipe Book</title>
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+
+  <body>
+    <header><b>✳ ครัวของเรา</b><small>THE RECIPE COLLECTION</small></header>
+    <main>
+      <section id="catalog">
+        <div class="hero">
+          <div class="eyebrow">MY HOME KITCHEN</div>
+          <h1>วันนี้ทำอะไรกินดี?</h1>
+          <p>รวมสูตรโปรด ปรับปริมาณได้ทุกมื้อ</p>
+        </div>
+        <div class="tools">
+          <input
+            id="search"
+            placeholder="ค้นหาเมนูหรือวัตถุดิบ…"
+            aria-label="ค้นหา"
+          /><select id="category" aria-label="หมวดหมู่"></select>
+          <!-- <button id="templateButton">ดู JSON Template</button> -->
+        </div>
+        <p class="muted" id="count"></p>
+        <div class="grid" id="grid"></div>
+      </section>
+      <dialog
+        id="templateDialog"
+        style="
+          border: 1px solid #d7d9cd;
+          border-radius: 20px;
+          padding: 24px;
+          width: min(680px, 94vw);
+          max-height: 85vh;
+          color: #29382d;
+          background: #fff;
+        "
+      >
+        <h2>JSON Template</h2>
+        <p>
+          คัดลอกตัวอย่างแล้วแก้ข้อมูลเมนู ใช้ id ไม่ซ้ำ และไม่ใส่เนื้อสัตว์ซ้ำใน
+          ingredients หากใช้ meats
+        </p>
+        <pre
+          id="templatePreview"
+          style="
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            background: #f8f5ed;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 13px;
+          "
+        ></pre>
+        <div class="choices">
+          <button class="primary" id="downloadTemplate">ดาวน์โหลด JSON</button
+          ><button id="closeTemplate">ปิด</button>
+        </div>
+      </dialog>
+      <section id="recipe" hidden>
+        <button class="back" id="back">← กลับไปที่เมนูทั้งหมด</button>
+        <div class="hero">
+          <div class="eyebrow" id="tag"></div>
+          <h1 id="name"></h1>
+          <p id="base"></p>
+        </div>
+        <div class="panel">
+          <h2>ปรับปริมาณสูตร</h2>
+          <div id="meatBox" hidden>
+            <label for="meat">ชนิดเนื้อสัตว์ </label
+            ><select id="meat"></select>
+          </div>
+          <div class="choices" id="choices"></div>
+          <div class="quantity">
+            <label for="amount">ปริมาณที่ต้องการ</label
+            ><input id="amount" type="number" min="0.01" step="any" /><span
+              id="unit"
+            ></span
+            ><strong id="factor"></strong><button id="reset">คืนค่าเดิม</button>
+          </div>
+        </div>
+        <div class="detail">
+          <div class="panel">
+            <h2>วัตถุดิบ <small class="muted" id="progress"></small></h2>
+            <div id="ingredients"></div>
+            <p class="muted">
+              ปัดช้อนเป็นครึ่งช้อนเพื่อให้ตวงง่าย · ปริมาณน้อยจะคงความละเอียด ·
+              ปรับรสตามชอบ
+              <label style="display: block; margin-top: 8px"
+                ><input id="exact" type="checkbox" /> แสดงค่าคำนวณจริง
+                (ไม่ปัด)</label
+              >
+            </p>
+          </div>
+          <div class="panel">
+            <h2>วิธีทำ</h2>
+            <div id="steps"></div>
+            <p class="note" id="note" hidden></p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>ครัวของเรา · สูตรอาหารที่ปรับได้ตามใจ</footer>
+    <script src="./index.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,263 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f8f5ed;
+  color: #29382d;
+  font:
+    16px/1.65 system-ui,
+    Tahoma,
+    sans-serif;
+}
+header {
+  background: #233e32;
+  color: #fff;
+  padding: 20px max(5vw, 20px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header b {
+  font-size: 22px;
+}
+header small {
+  color: #d3ddc9;
+  letter-spacing: 2px;
+}
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 28px 20px 60px;
+}
+.hero {
+  background: #e6ead9;
+  border-radius: 24px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+.hero h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.3;
+  margin: 8px 0;
+}
+.hero p {
+  margin: 0;
+  color: #53634c;
+}
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #8a552d;
+  font-weight: bold;
+}
+.tools {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 24px 0 12px;
+}
+input,
+select,
+button {
+  font: inherit;
+}
+input,
+select {
+  border: 1px solid #cdd2c3;
+  border-radius: 12px;
+  background: white;
+  padding: 12px;
+  color: inherit;
+  min-width: 0;
+}
+#search {
+  flex: 1;
+  min-width: 180px;
+}
+button {
+  cursor: pointer;
+  border: 1px solid #d7d9cd;
+  border-radius: 12px;
+  padding: 10px 15px;
+  background: white;
+  color: inherit;
+}
+button:hover,
+button:focus-visible {
+  border-color: #41644b;
+}
+button.active,
+.primary {
+  background: #315840;
+  color: white;
+  border-color: #315840;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 16px;
+}
+.recipe {
+  text-align: left;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 4px 18px #263c2810;
+}
+.art {
+  height: 110px;
+  display: grid;
+  place-items: center;
+  font-size: 55px;
+  background: #e9e4cf;
+}
+.recipe:nth-child(3n + 2) .art {
+  background: #e2e9d8;
+}
+.recipe:nth-child(3n) .art {
+  background: #f3dfcb;
+}
+.body {
+  padding: 18px;
+}
+.body h3 {
+  margin: 4px 0;
+  font-size: 22px;
+}
+.muted {
+  color: #687266;
+  font-size: 14px;
+}
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.panel {
+  background: white;
+  border: 1px solid #e0e1d6;
+  border-radius: 20px;
+  padding: 22px;
+  margin-top: 18px;
+}
+.panel h2 {
+  margin: 0 0 14px;
+  font-size: 22px;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.quantity input {
+  width: 140px;
+}
+.ingredient {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border-bottom: 1px solid #eee;
+  padding: 13px 0;
+  cursor: pointer;
+}
+.ingredient input {
+  accent-color: #315840;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.ingredient span {
+  flex: 1;
+}
+.ingredient strong {
+  white-space: nowrap;
+  color: #315840;
+}
+.ingredient:has(input:checked) span {
+  text-decoration: line-through;
+  color: #888;
+}
+.step {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0;
+}
+.step b {
+  background: #e6ead9;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.note {
+  background: #fff2df;
+  padding: 14px;
+  border-radius: 12px;
+  color: #76502c;
+}
+.back {
+  margin-bottom: 16px;
+}
+footer {
+  text-align: center;
+  color: #687266;
+  padding: 24px;
+  font-size: 13px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 700px) {
+  .detail {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    padding: 24px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .body {
+    padding: 12px;
+  }
+  .body h3 {
+    font-size: 18px;
+  }
+  .art {
+    height: 90px;
+  }
+  .panel {
+    padding: 16px;
+  }
+  header small {
+    display: none;
+  }
+}
+@media print {
+  header,
+  #catalog,
+  .back,
+  .choices,
+  #importButton {
+    display: none !important;
+  }
+  .detail {
+    display: block;
+  }
+  body {
+    background: white;
+  }
+}
